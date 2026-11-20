@@ -57,13 +57,12 @@ project's own notes (written 2026-10-31) independently say the same thing:
 "the Pi 500 is only reachable on the home LAN (it isn't on Tailscale)." So
 this isn't a question to check on return — it's a known first step:
 
-- [ ] `tailscale up` on the Pi 500 (needs to be on the home LAN or physically
-      present to do this, hence waiting for Ethan to be back in SD).
-- [ ] Confirm it shows up in `tailscale status` from the Mac afterward, and
-      that it can reach the Pi 400 (`tailscale ping homelab` or similar)
+- [x] `tailscale up` on the Pi 500 (done via `pi-ansible`'s Tailscale role;
+      `pi500` shows in `tailscale status` as of 2026-11-20).
+- [ ] Confirm the Pi 500 can reach the Pi 400 (`tailscale ping homelab`)
       before building anything that depends on that path.
-- [ ] Where does the small demo app itself actually *run*? Two options,
-      not yet decided:
+- [x] Where does the small demo app itself actually *run*? **Decided: (a)**,
+      the Pi 400 (the Dockerfile is written for it). The two options were:
       - **(a)** Jenkins (Pi 500) deploys the container to the Pi 400,
         alongside the other `homelab-pi` services — more realistic
         (mirrors a real "CI reaches over to a separate deploy target"
