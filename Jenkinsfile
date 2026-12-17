@@ -35,7 +35,9 @@ pipeline {
       }
       post {
         // Runs even when tests fail, so the failures show on the Test Result page.
-        always { junit 'test-results.xml' }
+        // allowEmptyResults: if setup failed before pytest ran, there's no report,
+        // and the setup error should be the one you see, not "no report found".
+        always { junit testResults: 'test-results.xml', allowEmptyResults: true }
       }
     }
 
