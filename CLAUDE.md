@@ -4,20 +4,28 @@ Guidance for Claude Code when working in this repository.
 
 ## What this is
 
-Not built yet — this is a planning-stage repo. See `docs/PLAN.md` for the
-full plan: why this project exists, the decisions already made, and what's
-still open before building starts.
+A small Flask app whose only job is to display its own build provenance,
+deployed by a self-hosted **Jenkins** on the Pi 500 to the Pi 400. Live at
+https://ci.gen-kuro.com. `README.md` explains the pipeline and the design
+decisions; `docs/PLAN.md` is the original plan, kept for history.
 
-In one line: a small demo app whose sole job is to display its own build
-provenance, built specifically to prove out a self-hosted **Jenkins**
-pipeline — a real, frequently-requested skill with no other representation
-in the workspace (everything else uses GitHub Actions).
+## Where the rest of the pipeline lives
 
-## Before writing any code here
+- **Jenkins itself** (install, plugins, admin user, the `ci-demo-deploy`
+  credential, and the `ci-demo` job) is code in `pi-ansible`'s `roles/jenkins`.
+  Change the job there, never in the Jenkins web UI: JCasC overwrites UI edits
+  on the next restart.
+- **The receiving end** (the `ci-demo` compose service, the Caddy route,
+  `scripts/deploy-ci-demo.sh`) is in `homelab-pi`.
 
-Read `docs/PLAN.md` in full first — it has open decisions (Pi 500 Tailscale
-status, where the app actually runs) that need resolving before the build
-order in that doc makes sense to follow.
+## Rules
+
+- Every push to `main` deploys to a public site once the tests pass. Run
+  `pytest` before pushing.
+- `/build.json`'s `commit` field is what the Verify stage reads. Don't rename
+  it without changing the Jenkinsfile in the same commit.
+- Keep secrets out of Groovy string interpolation: use single-quoted `sh`
+  steps inside `withCredentials`.
 
 ## Conventions (inherited from `~/Code/CLAUDE.md`)
 

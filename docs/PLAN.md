@@ -1,8 +1,10 @@
 # Plan: a Jenkins pipeline, to close a real portfolio gap
 
-**Status: planning only — paused 2026-11-02 (Ethan OOT, no access to the Pi 500).**
-Nothing built yet. This doc captures everything decided in conversation so it
-can be picked back up without re-deriving it.
+**Status: built and live since 2026-12-17 at [ci.gen-kuro.com](https://ci.gen-kuro.com).**
+This is the original plan, kept as a record of how the decisions were made.
+Where the build went differently, the README is the current truth: Jenkins
+was installed natively (not in Docker) by `pi-ansible`'s jenkins role, and
+the image is built on the Pi 400 by `homelab-pi/scripts/deploy-ci-demo.sh`.
 
 ## Why this project exists
 
